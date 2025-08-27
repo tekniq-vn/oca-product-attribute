@@ -340,6 +340,7 @@ class ProductAttribute(models.Model):
             else False,
             "create_attribute_value": True,
         }
+        _logger.info(context)
         return {
             "name": "Linked Record Wizard",
             "view_mode": "form",

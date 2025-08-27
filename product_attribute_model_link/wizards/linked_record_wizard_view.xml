@@ -6,7 +6,7 @@
         <field name="arch" type="xml">
             <form string="Change Linked Record">
                 <group>
-                    <field name="linked_record_ref" required="1" />
+                    <field name="linked_record_ref" required="1" options="{'hide_model': True, 'no_create': True, 'no_open': True}"/>
                 </group>
                 <footer>
                     <button

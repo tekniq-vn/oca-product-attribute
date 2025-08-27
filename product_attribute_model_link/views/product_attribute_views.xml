@@ -11,7 +11,7 @@
                     role="alert"
                     colspan="2"
                     name="caption"
-                    attrs="{'invisible': [('linked_field_id', '=', False)]}"
+                    invisible="not linked_field_id"
                 >
                     Changing or removing <b>Linked Model</b> or <b>Linked Field</b><br
                     />
@@ -24,7 +24,7 @@
                         <field name="linked_model_id" />
                         <field
                             name="linked_field_id"
-                            attrs="{'required': [('linked_model_id', '!=', False)]}"
+                            required="linked_model_id"
                         />
                         <field name="res_model_name" invisible="1" />
                         <field
@@ -36,11 +36,11 @@
                         <field name="create_from_attribute_values" />
                         <field
                             name="modify_from_attribute_values"
-                            attrs="{'invisible': [('create_from_attribute_values', '=', False)]}"
+                            invisible="not create_from_attribute_values"
                         />
                         <field
                             name="delete_when_attribute_value_is_deleted"
-                            attrs="{'invisible': [('create_from_attribute_values', '=', False)]}"
+                            invisible="not create_from_attribute_values"
                         />
                     </group>
                 </group>

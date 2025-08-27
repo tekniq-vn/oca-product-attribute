@@ -2,6 +2,8 @@
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
 from odoo import api, fields, models
+import logging
+_logger = logging.getLogger(__name__)
 
 
 class LinkedRecordWizard(models.TransientModel):
@@ -9,18 +11,32 @@ class LinkedRecordWizard(models.TransientModel):
     _description = "Linked Record Wizard"
 
     linked_record_ref = fields.Reference(
-        selection="_select_target_model",
+            selection='_select_target_model',
         string="Linked Record",
     )
 
     @api.model
     def _select_target_model(self):
-        if self.env.context.get("default_linked_model"):
-            model_name = self.env.context.get("default_linked_model")
-            model = self.env["ir.model"]._get(model_name)
-            return [(model_name, model.name)]
-        else:
-            return []
+        #if self.env.context.get("default_linked_model"):
+        #    model_name = self.env.context.get("default_linked_model")
+        #    _logger.info(model_name)
+        #    model = self.env["ir.model"]._get(model_name)
+        #    return [(model_name, model.name)]
+        #else:
+        #    return []
+        return [(model.model, model.name) for model in self.env['ir.model'].sudo().search([])]
+
+    @api.model
+    def default_get(self, fields):
+        result = super(LinkedRecordWizard, self).default_get(fields)
+        product_attribute_id = self._context.get("active_id")
+        if not product_attribute_id or 'linked_record_ref' not in fields:
+            return result
+        product_attribute = self.env["product.attribute"].browse(product_attribute_id)
+        res = self.env[product_attribute.linked_model_id.model].search([], limit=1)
+        if res:
+            result['linked_record_ref'] = '%s,%s' % (product_attribute.linked_model_id.model, res.id)
+        return result
 
     def action_save_linked_record(self):
         """
